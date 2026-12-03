@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'model.dart';
+import 'result_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,16 +13,18 @@ class _HomeScreenState extends State<HomeScreen> {
   double height = 150;
   int weight = 60;
   int age = 26;
+  bool isFemale = false;
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.only(top: 16,bottom: 0),
+        padding: const EdgeInsets.only(top: 16, bottom: 0),
         child: Column(
           spacing: 24,
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: 16,left: 16),
+              padding: const EdgeInsets.only(right: 16, left: 16),
               child: Row(
                 spacing: 24,
                 children: [
@@ -46,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ),
-              
+
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
@@ -74,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             // SizedBox(height: 24),
             Padding(
-              padding: const EdgeInsets.only(right: 16,left: 16),
+              padding: const EdgeInsets.only(right: 16, left: 16),
               child: Container(
                 decoration: BoxDecoration(
                   color: Color(0xFF333244),
@@ -149,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             Padding(
-              padding: const EdgeInsets.only(right: 16,left: 16),
+              padding: const EdgeInsets.only(right: 16, left: 16),
               child: Row(
                 spacing: 24,
                 children: [
@@ -192,7 +196,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         if (weight > 1) weight--;
                                       });
                                     },
-                                    icon: Icon(Icons.remove, color: Colors.white),
+                                    icon: Icon(
+                                      Icons.remove,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                                 CircleAvatar(
@@ -252,7 +259,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         if (age > 1) age--;
                                       });
                                     },
-                                    icon: Icon(Icons.remove, color: Colors.white),
+                                    icon: Icon(
+                                      Icons.remove,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                                 CircleAvatar(
@@ -276,19 +286,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-          
+
             SizedBox(
               width: .infinity,
               height: 82,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  BmiModel bmi = BmiModel(
+                    age: age,
+                    height: height,
+                    weight: weight,
+                    isFemale: isFemale,
+                  );
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ResultScreen(bmi: bmi),
+                    ),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFFE83D67),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.only(
                       bottomLeft: Radius.circular(20),
-                      bottomRight: Radius.circular(20)
+                      bottomRight: Radius.circular(20),
                     ),
                   ),
                 ),

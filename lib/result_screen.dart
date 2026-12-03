@@ -1,8 +1,16 @@
+import 'package:bmi_calculator/model.dart';
 import 'package:flutter/material.dart';
 
-class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key});
+class ResultScreen extends StatefulWidget {
+  final BmiModel bmi;
+  const ResultScreen({super.key,required this.bmi});
 
+  @override
+  State<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<ResultScreen> {
+  BmiModel get bmi => widget.bmi;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,18 +46,18 @@ class ResultScreen extends StatelessWidget {
                   SizedBox(height: 56),
       
                   Text(
-                    'Normal',
+                    bmi.resultBmi,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF24D876),
+                      color: bmi.categoryColor,
                     ),
                   ),
       
                   SizedBox(height: 32),
       
                   Text(
-                    '19.2',
+                    bmi.calculateBmi.toString(),
                     style: TextStyle(
                       fontSize: 66,
                       fontWeight: FontWeight.bold,
